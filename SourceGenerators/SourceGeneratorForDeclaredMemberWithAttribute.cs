@@ -95,7 +95,9 @@ public abstract class SourceGeneratorForDeclaredMemberWithAttribute<TAttribute, 
                     }
                     else
                     {
-                        File.Delete(physicalPath);
+                        // A stale physical file from an earlier REAL output; the folder may not exist (generated trees).
+                        if (File.Exists(physicalPath))
+                            File.Delete(physicalPath);
                         context.AddSource(GenerateFilename(symbol), generatedCode);
                     }
 
